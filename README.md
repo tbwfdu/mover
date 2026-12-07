@@ -48,6 +48,18 @@ Mover 2.x has three executables:
 5. **Migrate.** `Mover.exe` unenrolls the device from the source MDM, downloads the Intelligent Hub (`AirwatchAgent.msi`) and enrolls the device in the destination Workspace ONE UEM environment.
 6. **Revert.** After checking that enrollment succeeded, Mover reverts every preparation change. The user then signs in to Intelligent Hub to finish device assignment.
 
+### MoverAdmin screenshots
+
+`MoverAdmin.exe` walks you through four screens and writes `settings.json`. The values shown are examples.
+
+![MoverAdmin Environment Settings: staging account, Organization Group and Device Services URL](pages/assets/images/MoverAdminEnvSettings.png)
+
+![MoverAdmin Device Settings: choose the local account used for migration](pages/assets/images/MoverAdminDeviceSettings.png)
+
+![MoverAdmin Migration Options: download the Intelligent Hub agent and force full screen](pages/assets/images/MoverAdminMigrationOptionsSettings.png)
+
+![MoverAdmin Post-Migration Options: post-migration script, reboot and account handling](pages/assets/images/MoverAdminPostMigrationOptionsSettings.png)
+
 ### What Mover changes on the device during migration
 
 These changes are temporary, and Mover reverts them when migration succeeds.
@@ -91,6 +103,10 @@ Deliver `Mover.exe`, `MoverHelper.exe` and `settings.json` to each device. Choos
 To start migrations, run `MoverHelper.exe --initiate-migration` on the device. Use a UEM script or workflow with the execution context set to *User Context with Admin Privileges*. In Intune, use a Platform Script, or set the package install command to `MoverHelper.exe --initiate-migration` to start the migration on install.
 
 The full step-by-step guide is in [Usage](https://dropbearlabs.net/mover/usage/).
+
+Example Intune Platform Script settings for starting a migration:
+
+![Intune admin center: Add PowerShell script, Script settings](pages/assets/images/IntunePowershellScript.png)
 
 ## Documentation
 
