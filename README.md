@@ -95,12 +95,12 @@ See the [FAQ](https://dropbearlabs.net/mover/faq/) for more detail.
 
 ## Deployment
 
-Deliver `Mover.exe`, `MoverHelper.exe` and `settings.json` to each device. Choose a location standard users can't write to; the examples use `C:\Temp\Mover`. The release includes `ZipCurrentDirectory.ps1`, which zips the current directory for deployment.
+Deliver `Mover.exe`, `MoverHelper.exe` and `settings.json` to each device. Choose a location standard users can't write to; the examples use `C:\Temp\Mover`. The release zip contains `Mover.exe`, `MoverHelper.exe`, `MoverAdmin.exe` and two helper scripts, `Invoke-InstallMover.ps1` and `Invoke-DeviceMigration.ps1`. Keep `MoverAdmin.exe` on the administrator PC. Put the files you deploy, plus your `settings.json`, in one folder and zip it.
 
-- **Workspace ONE UEM:** deploy the zip as a *Native Internal Application* with install command `install.ps1`, uninstall command `rm -force C:\Temp\Mover`, and detection `file exists = C:\Temp\Mover\Mover.exe`. Set the assignment to automatic.
+- **Workspace ONE UEM:** deploy the zip as a *Native Internal Application* with install command `Invoke-InstallMover.ps1` (it copies the files to `C:\Temp\Mover`), uninstall command `rm -force C:\Temp\Mover`, and detection `file exists = C:\Temp\Mover\Mover.exe`. Set the assignment to automatic.
 - **Intune:** package the folder with the [Win32 Content Prep Tool](https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool) and assign it as *required*.
 
-To start migrations, run `MoverHelper.exe --initiate-migration` on the device. Use a UEM script or workflow with the execution context set to *User Context with Admin Privileges*. In Intune, use a Platform Script, or set the package install command to `MoverHelper.exe --initiate-migration` to start the migration on install.
+To start migrations, run `MoverHelper.exe --initiate-migration` on the device, or run the included script: `Invoke-DeviceMigration.ps1 -FilePath C:\Temp\Mover` (add `-Passphrase <yourpassphrase>` if you encrypted `settings.json`). Use a UEM script or workflow with the execution context set to *User Context with Admin Privileges*. In Intune, use a Platform Script, or set the package install command to `MoverHelper.exe --initiate-migration` to start the migration on install.
 
 The full step-by-step guide is in [Usage](https://dropbearlabs.net/mover/usage/).
 
